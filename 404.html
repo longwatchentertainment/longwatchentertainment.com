@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Watch Entertainment</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b141a">
+<link rel="icon" href="/assets/watchman.jpg">
+<link rel="stylesheet" href="/assets/legal.css">
+<style>
+.code{font-size:2.4rem;font-weight:700;letter-spacing:.3em;margin:.4em 0}
+.open{display:inline-block;padding:.8em 1.4em;border-radius:10px;background:#0b141a;color:#fff;text-decoration:none;font-weight:600}
+.badges{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:1em}
+.badges img{height:48px;width:auto}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/assets/watchman.jpg" width="40" height="40" alt=""><span>LONG WATCH<small>ENTERTAINMENT</small></span></a></div></header>
+<main id="main">
+<div class="page-head"><div class="wrap"><p class="eyebrow" id="eyebrow">Long Watch Entertainment</p><h1 id="title">Page not found</h1></div></div>
+<div class="wrap content">
+<div class="card" id="card">
+<p>That page doesn't exist. <a href="/">Go to the home page</a>.</p>
+</div>
+</div>
+</main>
+<footer><div class="wrap foot"><span>&copy; 2026 Long Watch LLC</span><span><a href="/">Long Watch Entertainment</a></span></div></footer>
+<script>
+// GitHub Pages serves this page for any address without its own file, so it also handles invite links
+// (2026-12-31): /invite/GAME/CODE, one invite code per player for every Founder's game. With the game
+// installed, the phone opens the game straight from the link and never shows this page. Otherwise it shows
+// the code, an Open the game button and the store badges.
+// A game's stores stay empty until it is live in them; then add its two links here.
+var GAMES = {
+  cafe: {
+    name: "Founder's Cafe", scheme: 'founderscafe', appStore: '', play: '',
+    how: "Open Account, then Invite friends, and enter the code before you open your first shop."
+  },
+  plot: { redirect: 'https://www.foundersplot.com/refer/' }
+};
+var m = location.pathname.match(/^\/invite\/([a-z]+)\/([A-Za-z0-9]{4,12})\/?$/);
+var g = m && GAMES[m[1]];
+if (g && g.redirect) {
+  location.replace(g.redirect + m[2].toUpperCase());
+} else if (g) {
+  var code = m[2].toUpperCase();
+  document.title = "You're invited to " + g.name;
+  document.getElementById('eyebrow').textContent = g.name;
+  document.getElementById('title').textContent = "You're invited";
+  var card = document.getElementById('card');
+  card.textContent = '';
+  var add = function (tag, text, cls) { var el = document.createElement(tag); if (text) el.textContent = text; if (cls) el.className = cls; card.appendChild(el); return el; };
+  add('p', 'A friend invited you to play ' + g.name + '. Your invite code:');
+  add('p', code, 'code');
+  add('p', 'Use it and you both get Founder coins when you open your first shop. ' + g.how);
+  var open = add('a', 'Open ' + g.name, 'open');
+  open.href = g.scheme + '://invite/' + code;
+  if (g.appStore || g.play) {
+    add('p', "Don't have it yet? Get it free:");
+    var b = add('div', '', 'badges');
+    if (g.appStore) { var a1 = document.createElement('a'); a1.href = g.appStore; a1.innerHTML = '<img src="/assets/app-store-badge.svg" alt="Download on the App Store">'; b.appendChild(a1); }
+    if (g.play) { var a2 = document.createElement('a'); a2.href = g.play; a2.innerHTML = '<img src="/assets/google-play-badge.png" alt="Get it on Google Play">'; b.appendChild(a2); }
+  } else {
+    add('p', g.name + ' is coming soon to the App Store and Google Play. Keep this code for when it arrives.');
+  }
+}
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9155e1764e0b45edb085cfdc6fa9a461"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

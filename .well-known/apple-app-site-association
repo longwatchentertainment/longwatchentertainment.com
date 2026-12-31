@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "Q2G8RJT3LG.com.longwatch.founderscafe",
+        "paths": ["/invite/cafe/*"]
+      }
+    ]
+  }
+}
